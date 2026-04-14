@@ -21,21 +21,21 @@ delays between requests to stay well within that limit.
 """
 
 import argparse
+import gzip
 import json
+import os
 import re
 import sys
 import time
 import urllib.request
-import urllib.parse
 from html.parser import HTMLParser
 
 
 # SEC EDGAR requires a descriptive User-Agent
-DEFAULT_USER_AGENT = "BoardExperienceSkill lkorwin@gmail.com"
+DEFAULT_USER_AGENT = "BoardExperienceSkill your@email.com"
 
 
 def get_user_agent():
-    import os
     return os.environ.get("SEC_EDGAR_USER_AGENT", DEFAULT_USER_AGENT)
 
 
@@ -52,7 +52,6 @@ def make_request(url, accept="application/json"):
     time.sleep(0.15)  # Stay well under 10 req/s rate limit
 
     try:
-        import gzip
         with urllib.request.urlopen(req, timeout=30) as resp:
             data = resp.read()
             if resp.headers.get("Content-Encoding") == "gzip":
@@ -276,7 +275,6 @@ def main():
     output = header + text
 
     if args.output:
-        import os
         os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
         with open(args.output, "w", encoding="utf-8") as f:
             f.write(output)
