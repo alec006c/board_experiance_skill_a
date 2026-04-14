@@ -1,0 +1,24 @@
+# Claude Code — ignore local settings (machine-specific) but keep skills
+.claude/settings.local.json
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Workspace output (generated artifacts, not source)
+# Uncomment the line below if you don't want to commit workspace files (fetched filings, reports, etc.)
+# board-experience-workspace/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
